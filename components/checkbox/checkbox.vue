@@ -59,9 +59,6 @@ export default {
   },
   methods: {
     handleChange (event) {
-      if (this.disabled) {
-        return false
-      }
       const checked = event.target.checked
       this.$emit('input', checked)
       const { name, value } = this
