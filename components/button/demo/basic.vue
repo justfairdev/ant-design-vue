@@ -7,7 +7,6 @@
   </div>
 </template>
 <script>
-import '../style'
 import { Button } from 'antd'
 export default {
   components: {
