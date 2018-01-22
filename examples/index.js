@@ -8,7 +8,7 @@ Vue.use(VueRouter)
 Vue.component(Md.name, Md)
 
 const router = new VueRouter({
-  mode: 'history',
+  mode: 'hash',
   routes,
 })
 new Vue({
