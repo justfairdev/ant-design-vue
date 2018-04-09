@@ -63,7 +63,7 @@ export default {
     const { name } = this.$route.params
     const isCN = isZhCN(name)
     const lang = isCN ? 'cn' : 'us'
-    // name = name.replace('-cn', '')
+    // name = name.replace(/-cn\/?$/, '')
     const titleMap = {}
     const menuConfig = {
       General: [],
@@ -81,7 +81,7 @@ export default {
       menuConfig[type] = menuConfig[type] || []
       menuConfig[type].push(d)
     }
-    const Demo = AllDemo[titleMap[name.replace('-cn', '')]]
+    const Demo = AllDemo[titleMap[name.replace(/-cn\/?$/, '')]]
     const MenuGroup = []
     for (const [type, menus] of Object.entries(menuConfig)) {
       const MenuItems = []
