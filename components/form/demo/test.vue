@@ -1,6 +1,5 @@
 <script>
-import { Form, Icon, Input, Button, Checkbox } from 'antd'
-const FormItem = Form.Item
+import { Form } from 'vue-antd-ui'
 
 const NormalLoginForm = {
   methods: {
@@ -17,35 +16,35 @@ const NormalLoginForm = {
   render () {
     const { getFieldDecorator } = this.form
     return (
-      <Form id='components-form-demo-normal-login' onSubmit={this.handleSubmit} class='login-form'>
-        <FormItem>
+      <a-form id='components-form-demo-normal-login' onSubmit={this.handleSubmit} class='login-form'>
+        <a-form-item>
           {getFieldDecorator('userName', {
             rules: [{ required: true, message: 'Please input your username!' }],
           })(
-            <Input prefix={<Icon type='user' style={{ color: 'rgba(0,0,0,.25)' }} />} placeholder='Username' />
+            <a-input prefix={<a-icon type='user' style={{ color: 'rgba(0,0,0,.25)' }} />} placeholder='Username' />
           )}
-        </FormItem>
-        <FormItem>
+        </a-form-item>
+        <a-form-item>
           {getFieldDecorator('password', {
             rules: [{ required: true, message: 'Please input your Password!' }],
           })(
-            <Input prefix={<Icon type='lock' style={{ color: 'rgba(0,0,0,.25)' }} />} type='password' placeholder='Password' />
+            <a-input prefix={<a-icon type='lock' style={{ color: 'rgba(0,0,0,.25)' }} />} type='password' placeholder='Password' />
           )}
-        </FormItem>
-        <FormItem>
+        </a-form-item>
+        <a-form-item>
           {getFieldDecorator('remember', {
             valuePropName: 'checked',
             initialValue: true,
           })(
-            <Checkbox>Remember me</Checkbox>
+            <a-checkbox>Remember me</a-checkbox>
           )}
           <a class='login-form-forgot' href=''>Forgot password</a>
-          <Button type='primary' htmlType='submit' class='login-form-button'>
+          <a-button type='primary' htmlType='submit' class='login-form-button'>
             Log in
-          </Button>
+          </a-button>
           Or <a href=''>register now!</a>
-        </FormItem>
-      </Form>
+        </a-form-item>
+      </a-form>
     )
   },
 }
