@@ -1,17 +1,5 @@
 <script>
 export default {
-  props: {
-    isMobile: Boolean,
-  },
-  watch: {
-    $route(e, t) {
-      if (e.path !== t.path && this.$refs.ins && this.$refs.ins.innerHTML) {
-        this.$nextTick(() => {
-          this.load();
-        });
-      }
-    },
-  },
   mounted() {
     this.load();
   },
@@ -21,18 +9,17 @@ export default {
         this.$el.removeChild(this.scriptDom);
       }
       this.$refs.ins.innerHTML = '';
-      window.adsbygoogle = undefined;
       const e = document.createElement('script');
       e.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
       e.async = true;
       this.$el.appendChild(e);
       this.scriptDom = e;
-      (adsbygoogle = window.adsbygoogle || []).push({});
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
     },
   },
   render() {
     return (
-      <div id="google-ads">
+      <div class="google-ads">
         <ins
           ref="ins"
           class="adsbygoogle"
