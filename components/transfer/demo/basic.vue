@@ -19,10 +19,10 @@ The most basic usage of `Transfer` involves providing the source data and target
 <template>
   <div>
     <a-transfer
+      v-model:target-keys="targetKeys"
+      v-model:selected-keys="selectedKeys"
       :data-source="mockData"
       :titles="['Source', 'Target']"
-      :target-keys="targetKeys"
-      :selected-keys="selectedKeys"
       :render="item => item.title"
       :disabled="disabled"
       @change="handleChange"
@@ -65,13 +65,11 @@ export default defineComponent({
     const selectedKeys = ref<string[]>(['1', '4']);
 
     const handleChange = (nextTargetKeys: string[], direction: string, moveKeys: string[]) => {
-      targetKeys.value = nextTargetKeys;
       console.log('targetKeys: ', nextTargetKeys);
       console.log('direction: ', direction);
       console.log('moveKeys: ', moveKeys);
     };
     const handleSelectChange = (sourceSelectedKeys: string[], targetSelectedKeys: string[]) => {
-      selectedKeys.value = [...sourceSelectedKeys, ...targetSelectedKeys];
       console.log('sourceSelectedKeys: ', sourceSelectedKeys);
       console.log('targetSelectedKeys: ', targetSelectedKeys);
     };
