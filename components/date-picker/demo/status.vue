@@ -22,7 +22,7 @@ Add status to DatePicker with `status`, which could be `error` or `warning`.
     <a-date-picker status="error" />
     <a-date-picker status="warning" />
     <a-range-picker status="error" />
-    <a-date-picker status="warning" />
+    <a-range-picker status="warning" />
   </a-space>
 </template>
 <script lang="ts">
